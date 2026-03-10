@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer data with renamed columns
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: stg_orders
+    description: Cleaned orders with renamed columns
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: stg_products
+    description: Cleaned product catalog
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: stg_events
+    description: Flattened clickstream events with typed properties
+    columns:
+      - name: event_id
+        tests: [unique, not_null]

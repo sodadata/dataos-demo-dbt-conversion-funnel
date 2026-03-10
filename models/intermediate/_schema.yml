@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_customer_events_sessionized
+    description: >
+      Customer clickstream events grouped into sessions (30-min inactivity gap).
+      Each row is one session with funnel step flags.
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+
+  - name: int_order_items_enriched
+    description: >
+      Orders enriched with product category via purchase → add_to_cart event linkage.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]

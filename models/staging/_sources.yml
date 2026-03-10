@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw e-commerce data loaded by ingestion pipelines (Airbyte/Fivetran/dlt)
+    tables:
+      - name: customers
+        description: Customer master data
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: email
+            tests: [unique, not_null]
+
+      - name: orders
+        description: Customer orders
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: customer_id
+            tests: [not_null]
+
+      - name: products
+        description: Product catalog
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: sku
+            tests: [unique, not_null]
+
+      - name: events
+        description: Clickstream events (page_view, add_to_cart, purchase)
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: event_type
+            tests: [not_null]

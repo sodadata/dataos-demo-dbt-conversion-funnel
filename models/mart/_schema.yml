@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fct_conversion_funnel
+    description: >
+      Daily conversion funnel metrics showing sessions at each funnel step
+      (page_view → add_to_cart → purchase) with conversion rates.
+    columns:
+      - name: date
+        tests: [unique, not_null]
+      - name: view_to_cart_rate
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+      - name: cart_to_purchase_rate
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+
+  - name: dim_customer_segments
+    description: >
+      Customer segmentation by value tier (high/medium/low) and activity
+      status (active/at_risk/churned/prospect). PII-free by design.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: value_segment
+        tests:
+          - accepted_values:
+              values: ['high', 'medium', 'low']
+      - name: activity_status
+        tests:
+          - accepted_values:
+              values: ['active', 'at_risk', 'churned', 'prospect']
+
+  - name: fct_revenue_by_region_category
+    description: >
+      Daily revenue breakdown by customer region and product category.
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: region
+        tests: [not_null]

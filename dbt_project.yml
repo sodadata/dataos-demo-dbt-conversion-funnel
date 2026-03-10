@@ -1,0 +1,25 @@
+name: dataos_demo_conversion_funnel
+version: "1.0.0"
+
+profile: dataos_demo
+
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  dataos_demo_conversion_funnel:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: staging
+    mart:
+      +materialized: table
+      +schema: mart
